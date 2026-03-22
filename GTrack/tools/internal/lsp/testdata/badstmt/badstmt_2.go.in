@@ -1,9 +1,0 @@
-package badstmt
-
-import (
-	"GTrack/GTrack/tools/internal/lsp/foo"
-)
-
-func _() {
-	defer func() { foo. } //@rank(" }", Foo)
-}

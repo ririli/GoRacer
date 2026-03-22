@@ -1,4 +1,4 @@
-module GTrack
+module GoRacer
 
 go 1.17
 
