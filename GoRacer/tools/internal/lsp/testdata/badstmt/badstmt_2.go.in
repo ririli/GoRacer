@@ -1,0 +1,9 @@
+package badstmt
+
+import (
+	"GoRacer/GoRacer/tools/internal/lsp/foo"
+)
+
+func _() {
+	defer func() { foo. } //@rank(" }", Foo)
+}
