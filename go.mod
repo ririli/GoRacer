@@ -1,10 +1,10 @@
 module GoRacer
 
-go 1.17
+go 1.25.0
 
-require github.com/system-pclub/GCatch v0.0.0-20230623045747-f39ad0c3670d
+require golang.org/x/tools v0.36.0
 
 require (
-	golang.org/x/mod v0.23.0 // indirect
-	golang.org/x/sys v0.30.0 // indirect
+	golang.org/x/mod v0.27.0 // indirect
+	golang.org/x/sync v0.16.0 // indirect
 )

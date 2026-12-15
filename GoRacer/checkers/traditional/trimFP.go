@@ -2,7 +2,7 @@ package traditional
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/ssa"
+	"golang.org/x/tools/go/ssa"
 	"strings"
 )
 

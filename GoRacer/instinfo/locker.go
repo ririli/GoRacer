@@ -1,6 +1,6 @@
 package instinfo
 
-import "GoRacer/GoRacer/tools/go/ssa"
+import "golang.org/x/tools/go/ssa"
 
 // This file defines primitive Locker and its operations
 // Locker has similar definitions to Channel in channel.go

@@ -2,10 +2,10 @@ package config
 
 import (
 	"GoRacer/GoRacer/derivationtree"
-	"GoRacer/GoRacer/tools/go/callgraph"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
-	"github.com/system-pclub/GCatch/GCatch/util"
+	"GoRacer/GoRacer/internal/source"
+	"golang.org/x/tools/go/callgraph"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 
 	"fmt"
 	"go/token"
@@ -171,7 +171,7 @@ func GetRootNodes() (rootNode []*callgraph.Node) {
 					if IsPathIncluded(node.Callee.Func.Pkg.Pkg.Path()) {
 						f := node.Callee.Func
 						fPos := Prog.Fset.Position(f.Pos())
-						str, _ := util.ReadFileLine(fPos.Filename, fPos.Line)
+						str, _ := source.ReadFileLine(fPos.Filename, fPos.Line)
 						if strings.Contains(str, "func(t *testing.T)") || strings.HasPrefix(f.Name(), "Test") {
 							rootNodes = append(rootNodes, node.Callee)
 						} else {

@@ -1,7 +1,7 @@
 package util
 
 import "strings"
-import "GoRacer/GoRacer/tools/go/ssa"
+import "golang.org/x/tools/go/ssa"
 
 func GetValueName(v ssa.Value) string {
 	var strFnName string

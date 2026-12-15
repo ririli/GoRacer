@@ -1,8 +1,8 @@
 package instinfo
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
 	"go/types"
+	"golang.org/x/tools/go/ssa"
 	"strings"
 )
 

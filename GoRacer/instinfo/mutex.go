@@ -2,10 +2,10 @@ package instinfo
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
 	"fmt"
 	"go/types"
+	"golang.org/x/tools/go/ssa"
 	"strings"
 )
 

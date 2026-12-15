@@ -2,9 +2,9 @@ package util
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"fmt"
 	"go/token"
+	"golang.org/x/tools/go/ssa"
 	"io"
 	"os"
 	"path/filepath"
@@ -12,8 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/system-pclub/GCatch/GCatch/util" //!!!!!!!!
+	//!!!!!!!!
 )
 
 func ReportStructFieldRace(inst1, inst2, instGo ssa.Instruction, fieldType string, fieldName string, buggyType string) {
@@ -331,7 +330,7 @@ func IsLoadInst(fieldName string, instr ssa.Instruction) bool {
 				continue
 			}
 
-			str, err := util.ReadFileLine(filename, line)
+			str, err := ReadFileLine(filename, line)
 			if err != nil {
 				panic(err)
 			}

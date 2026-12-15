@@ -18,7 +18,9 @@ import (
 	"time"
 )
 
-func main() {
+// legacyMain retains the previous driver for source-level comparison. The
+// executable uses run in modern.go; none of these heuristics run by default.
+func legacyMain() {
 	fmt.Println("============================enter main======================================")
 	mainStart := time.Now()
 	defer func() {
@@ -216,7 +218,7 @@ func main() {
 			//oldTime = mainDur
 		} else {
 			// Step 2.3, Case 2 : building SSA failed; build its children packages
-			fmt.Println("Fail. Package NO.", index, ":", wPath.StrPath, " error:", errMsg, "\n")
+			fmt.Println("Fail. Package NO.", index, ":", wPath.StrPath, " error:", errMsg)
 			//	util.WriteToDesktopFile(wPath.StrPath)
 			processChildPath(wPath, boolShowCompileError, index, MainStrModAbsPath, mapCheckerName)
 		}

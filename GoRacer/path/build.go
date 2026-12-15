@@ -2,8 +2,8 @@ package path
 
 import (
 	"GoRacer/GoRacer/derivationtree"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
+	"golang.org/x/tools/go/ssa"
 )
 
 func BuildPartialDerivationTree(LCA2Paths map[*ssa.Function][]*EdgeChain) (map[*ssa.Function][]*ssa.Function, *derivationtree.DerivationTree) {

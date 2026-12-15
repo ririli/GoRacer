@@ -1,10 +1,10 @@
 package ssabuild
 
 import (
-	"GoRacer/GoRacer/tools/go/packages"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
 	"fmt"
+	"golang.org/x/tools/go/packages"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 	"os"
 )
 
@@ -32,7 +32,7 @@ func BuildWholeProgram(strPath string, boolForce bool, boolShowError bool) (*ssa
 
 	// Create SSA packages for all well-typed packages.
 	//fmt.Println("build_mode:", "NaiveForm")                   //|BuildSerially|PrintPackage
-	prog, pkgs := ssautil.AllPackages(initialPackage, ssa.NaiveForm) //|ssa.BuildSerially|ssa.PrintPackages
+	prog, pkgs := ssautil.AllPackages(initialPackage, ssa.InstantiateGenerics) //|ssa.BuildSerially|ssa.PrintPackages
 
 	// Build SSA code for the whole program.
 	prog.Build()
@@ -79,7 +79,7 @@ func BuildWholeProgramGoMod(strModulePath string, boolForce bool, boolShowError 
 
 	// Create SSA packages for all well-typed packages.
 	//fmt.Println("build_mode:", "NaiveForm")                   //|BuildSerially|PrintPackage
-	prog, pkgs := ssautil.AllPackages(initialPackage, ssa.NaiveForm) //|ssa.BuildSerially|ssa.PrintPackages
+	prog, pkgs := ssautil.AllPackages(initialPackage, ssa.InstantiateGenerics) //|ssa.BuildSerially|ssa.PrintPackages
 	// Build SSA code for the whole program.
 	prog.Build()
 

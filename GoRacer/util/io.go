@@ -2,10 +2,10 @@ package util
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"bufio"
 	"errors"
 	"fmt"
+	"golang.org/x/tools/go/ssa"
 	"io"
 	"os"
 )

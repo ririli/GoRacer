@@ -1,10 +1,10 @@
 package config
 
 import (
+	"GoRacer/GoRacer/analysis/objectflow"
 	"GoRacer/GoRacer/derivationtree"
-	"GoRacer/GoRacer/tools/go/callgraph"
-	"GoRacer/GoRacer/tools/go/mypointer"
-	"GoRacer/GoRacer/tools/go/ssa"
+	"golang.org/x/tools/go/callgraph"
+	"golang.org/x/tools/go/ssa"
 	"os"
 	"sync"
 )
@@ -26,7 +26,7 @@ var BoolGiveUpWhenCallGraphIsInaccurate = false
 
 var Prog *ssa.Program
 var Pkgs []*ssa.Package
-var StPtrResult *mypointer.Result
+var StPtrResult *objectflow.Result
 
 var BugIndex int
 var BugIndexMu sync.Mutex

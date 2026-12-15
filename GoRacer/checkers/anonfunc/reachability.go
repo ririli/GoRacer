@@ -1,7 +1,7 @@
 package anonfunc
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
+	"golang.org/x/tools/go/ssa"
 )
 
 // BlockReachability it contains

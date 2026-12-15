@@ -1,8 +1,8 @@
 package instinfo
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
 	"go/token"
+	"golang.org/x/tools/go/ssa"
 )
 
 func IsDefer(inst ssa.Instruction) bool {

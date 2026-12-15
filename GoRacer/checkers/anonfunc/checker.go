@@ -3,10 +3,10 @@ package anonfunc
 import (
 	"GoRacer/GoRacer/config"
 	"GoRacer/GoRacer/instinfo"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
 	"GoRacer/GoRacer/util"
 	"fmt"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 	"strconv"
 	"strings"
 )

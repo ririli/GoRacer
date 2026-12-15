@@ -1,6 +1,6 @@
 package analysis
 
-import "GoRacer/GoRacer/tools/go/ssa"
+import "golang.org/x/tools/go/ssa"
 
 type LoopAnalysis struct {
 	FN                 *ssa.Function

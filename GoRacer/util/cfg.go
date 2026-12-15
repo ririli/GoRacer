@@ -1,8 +1,8 @@
 package util
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
 	"fmt"
+	"golang.org/x/tools/go/ssa"
 )
 
 func GetFirstInst(bb *ssa.BasicBlock) ssa.Instruction {

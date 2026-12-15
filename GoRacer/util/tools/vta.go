@@ -2,10 +2,10 @@ package tools
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/callgraph"
-	"GoRacer/GoRacer/tools/go/callgraph/cha"
-	"GoRacer/GoRacer/tools/go/callgraph/vta"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
+	"golang.org/x/tools/go/callgraph"
+	"golang.org/x/tools/go/callgraph/cha"
+	"golang.org/x/tools/go/callgraph/vta"
+	"golang.org/x/tools/go/ssa/ssautil"
 )
 
 func BuildCallGraphBeta() *callgraph.Graph {

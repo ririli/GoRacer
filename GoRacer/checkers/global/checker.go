@@ -7,10 +7,10 @@ import (
 	"GoRacer/GoRacer/derivationtree"
 	"GoRacer/GoRacer/instinfo"
 	"GoRacer/GoRacer/path"
-	"GoRacer/GoRacer/tools/go/callgraph"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
 	"fmt"
+	"golang.org/x/tools/go/callgraph"
+	"golang.org/x/tools/go/ssa"
 	"strconv"
 	"strings"
 )

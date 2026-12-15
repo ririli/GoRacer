@@ -2,10 +2,10 @@ package path
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/callgraph"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
 	"fmt"
+	"golang.org/x/tools/go/callgraph"
+	"golang.org/x/tools/go/ssa"
 	"path"
 	"strconv"
 	"strings"
@@ -236,7 +236,7 @@ func FindLCA(vecTargetFn []*ssa.Function, boolGiveUpWhenCallgraphIsInaccurate bo
 
 				if mapNode2NumChain[currentChampion] != 0 {
 					err := fmt.Errorf("Warning in FindLCA: a node's number of chains is not 0 after we find "+
-						"all chains containing it:", mapNode2NumChain[currentChampion])
+						"all chains containing it: %d", mapNode2NumChain[currentChampion])
 					return nil, err
 				}
 
@@ -901,7 +901,7 @@ func FindLCABeta(vecTargetFn []*ssa.Function, boolGiveUpWhenCallgraphIsInaccurat
 
 				if mapNode2NumChain[currentChampion] != 0 {
 					err := fmt.Errorf("Warning in FindLCA: a node's number of chains is not 0 after we find "+
-						"all chains containing it:", mapNode2NumChain[currentChampion])
+						"all chains containing it: %d", mapNode2NumChain[currentChampion])
 					return nil, err
 				}
 
@@ -1277,7 +1277,7 @@ func FindLCABeta2(vecTargetFn []*ssa.Function, boolGiveUpWhenCallgraphIsInaccura
 
 				if mapNode2NumChain[currentChampion] != 0 {
 					err := fmt.Errorf("Warning in FindLCA: a node's number of chains is not 0 after we find "+
-						"all chains containing it:", mapNode2NumChain[currentChampion])
+						"all chains containing it: %d", mapNode2NumChain[currentChampion])
 					return nil, err
 				}
 

@@ -1,18 +1,18 @@
 package pointer
 
 import (
+	"GoRacer/GoRacer/analysis/objectflow"
 	"GoRacer/GoRacer/config"
 	"GoRacer/GoRacer/instinfo"
-	"GoRacer/GoRacer/tools/go/mypointer"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
 	"fmt"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 	"strings"
 )
 
 // AnalyzeAllSyncOp first finds all sync operations and corresponding values, which will be returned
 // It then runs the pointer analysis for each value, and return the result
-func AnalyzeAllSyncOp() (*mypointer.Result, []*instinfo.StOpValue) {
+func AnalyzeAllSyncOp() (*objectflow.Result, []*instinfo.StOpValue) {
 	var vecStOpValue []*instinfo.StOpValue
 	//fmt.Println(len(ssautil.AllFunctions(config.Prog)))
 	//	isVisit := make(map[string]bool)
@@ -69,7 +69,7 @@ func AnalyzeAllSyncOp() (*mypointer.Result, []*instinfo.StOpValue) {
 		queries[stOpValue.Value] = struct{}{}
 	}
 	//fmt.Println("here 1")
-	cfg := &mypointer.Config{
+	cfg := &objectflow.Config{
 		OLDMains:        nil,
 		Prog:            config.Prog,
 		Reflection:      false,
@@ -79,8 +79,8 @@ func AnalyzeAllSyncOp() (*mypointer.Result, []*instinfo.StOpValue) {
 		Log:             nil,
 	}
 	//	fmt.Println("VEC", vecStOpValue)
-	stPtrResult, err := mypointer.Analyze(cfg, nil)
-	//	fmt.Println("AnalyzeAllSyncOp-mypointer.analyze")
+	stPtrResult, err := objectflow.Analyze(cfg, nil)
+	//	fmt.Println("AnalyzeAllSyncOp-objectflow.analyze")
 	if err != nil {
 		fmt.Println("Error when querying all channel values:\n", err.Error())
 		return nil, nil
@@ -92,7 +92,7 @@ func AnalyzeAllSyncOp() (*mypointer.Result, []*instinfo.StOpValue) {
 	return stPtrResult, vecStOpValue
 }
 
-func WithdrawAllChan(stPtrResult *mypointer.Result, vecStOpValue []*instinfo.StOpValue) []*instinfo.Channel {
+func WithdrawAllChan(stPtrResult *objectflow.Result, vecStOpValue []*instinfo.StOpValue) []*instinfo.Channel {
 	var result []*instinfo.Channel
 	var vecStChanOpAndValue []*instinfo.StOpValue
 	for _, syncInstValue := range vecStOpValue {
@@ -193,7 +193,7 @@ func WithdrawAllChan(stPtrResult *mypointer.Result, vecStOpValue []*instinfo.StO
 	return result
 }
 
-func WithdrawAllWaitGroup(stPtrResult *mypointer.Result, vecStOpValue []*instinfo.StOpValue) []*instinfo.WaitGroup {
+func WithdrawAllWaitGroup(stPtrResult *objectflow.Result, vecStOpValue []*instinfo.StOpValue) []*instinfo.WaitGroup {
 	result := []*instinfo.WaitGroup{}
 	vecStTradOpAndValue := []*instinfo.StOpValue{}
 	for _, stOpValue := range vecStOpValue {

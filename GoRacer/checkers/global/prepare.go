@@ -5,9 +5,9 @@ import (
 	"GoRacer/GoRacer/config"
 	"GoRacer/GoRacer/instinfo"
 	"GoRacer/GoRacer/path"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
 	"GoRacer/GoRacer/util"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 	"strings"
 )
 

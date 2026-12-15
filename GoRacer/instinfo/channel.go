@@ -1,7 +1,7 @@
 package instinfo
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
+	"golang.org/x/tools/go/ssa"
 )
 
 // Define Channel

@@ -1,7 +1,7 @@
 package happensbefore
 
 import (
-	"GoRacer/GoRacer/tools/go/ssa"
+	"golang.org/x/tools/go/ssa"
 )
 
 func PreviousCaclu(loads []ssa.Instruction, stores []ssa.Instruction) (map[*ssa.Function]int, map[*ssa.Function][]map[ssa.Instruction]string) {

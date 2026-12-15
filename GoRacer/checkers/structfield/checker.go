@@ -3,16 +3,16 @@ package structfield
 import (
 	"GoRacer/GoRacer/analysis"
 	"GoRacer/GoRacer/analysis/happensbefore"
+	"GoRacer/GoRacer/analysis/objectflow"
 	"GoRacer/GoRacer/config"
 	"GoRacer/GoRacer/derivationtree"
 	"GoRacer/GoRacer/path"
-	"GoRacer/GoRacer/tools/go/mypointer"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
 	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"golang.org/x/tools/go/ssa"
 	"io/ioutil"
 	"os"
 	"regexp"
@@ -117,7 +117,7 @@ func Detect() {
 	}
 
 	// If you want to build a more precise call graph, you can make the BuildCallGraph true;
-	cfg := &mypointer.Config{
+	cfg := &objectflow.Config{
 		OLDMains:        nil,
 		Prog:            config.Prog,
 		Reflection:      false,
@@ -128,8 +128,8 @@ func Detect() {
 	}
 	var err error
 	//fmt.Println("111")
-	config.StPtrResult, err = mypointer.Analyze(cfg, nil)
-	//fmt.Println("mypointer.Analyze")
+	config.StPtrResult, err = objectflow.Analyze(cfg, nil)
+	//fmt.Println("objectflow.Analyze")
 	if err != nil {
 		fmt.Println("Error when querying all struct field values:\n", err.Error())
 		return
@@ -1112,7 +1112,7 @@ func CheckStructDeclaration(goInst ssa.Instruction, structName string) bool {
 	}
 
 	// 变量用于跟踪最内层循环的范围
-	var innermostLoopStart, innermostLoopEnd token.Pos
+	var innermostLoopStart token.Pos
 	var foundLoop bool
 
 	// 遍历AST节点，找到包含 goPos 的最内层循环
@@ -1129,7 +1129,7 @@ func CheckStructDeclaration(goInst ssa.Instruction, structName string) bool {
 			case *ast.ForStmt, *ast.RangeStmt, *ast.SwitchStmt:
 				// 记录最内层循环的范围
 				innermostLoopStart = node.Pos()
-				innermostLoopEnd = node.End()
+				_ = node.End()
 				foundLoop = true
 				return false // 停止遍历
 			}

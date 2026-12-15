@@ -6,10 +6,10 @@ import (
 	"GoRacer/GoRacer/derivationtree"
 	"GoRacer/GoRacer/instinfo"
 	"GoRacer/GoRacer/path"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"GoRacer/GoRacer/util"
 	"GoRacer/GoRacer/util/tools"
 	"fmt"
+	"golang.org/x/tools/go/ssa"
 	"strings"
 )
 

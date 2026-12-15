@@ -1,12 +1,12 @@
 package pointer
 
 import (
+	"GoRacer/GoRacer/analysis/objectflow"
 	"GoRacer/GoRacer/instinfo"
-	"GoRacer/GoRacer/tools/go/mypointer"
 )
 
-func mergeAlias(vecInstValue []*instinfo.StOpValue, stPtrResult *mypointer.Result) map[mypointer.Label][]*instinfo.StOpValue {
-	result := make(map[mypointer.Label][]*instinfo.StOpValue)
+func mergeAlias(vecInstValue []*instinfo.StOpValue, stPtrResult *objectflow.Result) map[objectflow.Label][]*instinfo.StOpValue {
+	result := make(map[objectflow.Label][]*instinfo.StOpValue)
 	for _, instValue := range vecInstValue {
 		labels := stPtrResult.Queries[instValue.Value].PointsTo().Labels()
 		for _, label := range labels {

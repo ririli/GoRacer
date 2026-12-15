@@ -2,9 +2,9 @@ package tools
 
 import (
 	"GoRacer/GoRacer/instinfo"
-	"GoRacer/GoRacer/tools/go/ssa"
 	"go/token"
 	"go/types"
+	"golang.org/x/tools/go/ssa"
 	"strconv"
 )
 

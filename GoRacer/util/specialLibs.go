@@ -2,8 +2,8 @@ package util
 
 import (
 	"GoRacer/GoRacer/config"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"github.com/system-pclub/GCatch/GCatch/util"
+	"golang.org/x/tools/go/ssa"
+
 	"strings"
 )
 
@@ -38,7 +38,7 @@ func IsAtomicInst(targetInst ssa.Instruction) bool {
 		return false
 	}
 
-	str, err := util.ReadFileLine(filename, line)
+	str, err := ReadFileLine(filename, line)
 	if err != nil {
 		panic(err)
 	}

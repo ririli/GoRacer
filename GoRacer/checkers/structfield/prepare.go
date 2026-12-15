@@ -3,17 +3,17 @@ package structfield
 import (
 	"GoRacer/GoRacer/analysis"
 	"GoRacer/GoRacer/analysis/happensbefore"
+	"GoRacer/GoRacer/analysis/objectflow"
 	"GoRacer/GoRacer/config"
 	"GoRacer/GoRacer/derivationtree"
 	"GoRacer/GoRacer/instinfo"
 	"GoRacer/GoRacer/path"
-	"GoRacer/GoRacer/tools/go/mypointer"
-	"GoRacer/GoRacer/tools/go/ssa"
-	"GoRacer/GoRacer/tools/go/ssa/ssautil"
 	"GoRacer/GoRacer/util"
 	"fmt"
 	"go/token"
 	"go/types"
+	"golang.org/x/tools/go/ssa"
+	"golang.org/x/tools/go/ssa/ssautil"
 	"strconv"
 	"strings"
 )
@@ -1018,8 +1018,8 @@ func findOneReturn(fn *ssa.Function) ssa.Instruction {
 }
 
 // pointer analysis(alias analysis)
-func mergeAlias(vecInstValue []*StOpValue, stPtrResult *mypointer.Result) (result map[mypointer.Label][]*StOpValue) {
-	result = make(map[mypointer.Label][]*StOpValue)
+func mergeAlias(vecInstValue []*StOpValue, stPtrResult *objectflow.Result) (result map[objectflow.Label][]*StOpValue) {
+	result = make(map[objectflow.Label][]*StOpValue)
 	for _, instValue := range vecInstValue {
 		labels := stPtrResult.Queries[instValue.Value].PointsTo().Labels()
 		for _, label := range labels {
@@ -1035,7 +1035,7 @@ func mergeAlias(vecInstValue []*StOpValue, stPtrResult *mypointer.Result) (resul
 	return
 }
 
-func distinguishFields(label2FieldOp map[mypointer.Label][]*StOpValue, hasMutexFields []*FieldUsage, noMutexFields []*FieldUsage) ([]*FieldUsage, []*FieldUsage) {
+func distinguishFields(label2FieldOp map[objectflow.Label][]*StOpValue, hasMutexFields []*FieldUsage, noMutexFields []*FieldUsage) ([]*FieldUsage, []*FieldUsage) {
 	var fieldUsages []*FieldUsage
 
 	// step1: complete the array of fieldUsages
